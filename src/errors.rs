@@ -1,4 +1,4 @@
-use actix_web::{HttpResponse, ResponseError};
+use actix_web::{error::BlockingError, HttpResponse, ResponseError};
 use thiserror::Error;
 
 #[derive(Error, Debug)]
@@ -14,6 +14,21 @@ pub enum AppError {
 
     #[error("Not Found")]
     NotFound,
+
+    #[error("Internal Server Error: {0}")]
+    Internal(String),
+}
+
+impl From<r2d2::Error> for AppError {
+    fn from(error: r2d2::Error) -> Self {
+        AppError::Database(error.to_string())
+    }
+}
+
+impl From<BlockingError> for AppError {
+    fn from(error: BlockingError) -> Self {
+        AppError::Internal(error.to_string())
+    }
 }
 
 impl ResponseError for AppError {
@@ -23,6 +38,7 @@ impl ResponseError for AppError {
             AppError::Mongo(msg) => HttpResponse::InternalServerError().body(msg.to_string()),
             AppError::Config(msg) => HttpResponse::InternalServerError().body(msg.to_string()),
             AppError::NotFound => HttpResponse::NotFound().body("Resource not found"),
+            AppError::Internal(msg) => HttpResponse::InternalServerError().body(msg.to_string()),
         }
     }
 }
