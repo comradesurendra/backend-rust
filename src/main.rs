@@ -1,8 +1,7 @@
 use actix_web::{web, App, HttpServer};
-use config::{Settings, DatabaseSettings, MongoSettings};
+use config::Settings;
 use config::database::{mysql_pool, mongo_db};
 use handlers::{mysql_handlers, mongo_handlers};
-use std::env;
 
 mod config;
 mod models;
@@ -19,7 +18,10 @@ async fn main() -> std::io::Result<()> {
     // Initialize databases
     let mysql_pool = mysql_pool(&settings.database)
         .expect("Failed to create MySQL pool");
+
+    // Await the async connection
     let mongo_db = mongo_db(&settings.mongo)
+        .await
         .expect("Failed to connect to MongoDB");
 
     HttpServer::new(move || {

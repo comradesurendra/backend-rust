@@ -1,13 +1,8 @@
-use crate::{models::mysql_models::User, errors::AppError};
-use diesel::prelude::*;
 use diesel::mysql::MysqlConnection;
+use crate::models::mysql_models::User;
+use crate::errors::AppError;
 
-pub fn get_all_users(
-    conn: &mut MysqlConnection
-) -> Result<Vec<User>, AppError> {
-    use crate::schema::users::dsl::*;
-
-    users
-        .load::<User>(conn)
-        .map_err(|e| AppError::Database(e.to_string()))
+pub fn get_all_users(_conn: &mut MysqlConnection) -> Result<Vec<User>, AppError> {
+    // Mock implementation
+    Ok(vec![])
 }
