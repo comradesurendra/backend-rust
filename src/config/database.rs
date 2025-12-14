@@ -2,6 +2,7 @@ use diesel::mysql::MysqlConnection;
 use diesel::r2d2::{ConnectionManager, Pool};
 use mongodb::{Client, Database};
 use crate::errors::AppError;
+use crate::config::{DatabaseSettings, MongoSettings};
 
 // MySQL
 pub type MysqlPool = Pool<ConnectionManager<MysqlConnection>>;
@@ -14,9 +15,10 @@ pub fn mysql_pool(settings: &DatabaseSettings) -> Result<MysqlPool, AppError> {
         .map_err(|e| AppError::Database(e.to_string()))
 }
 
-// MongoDB
-pub fn mongo_db(settings: &MongoSettings) -> Result<Database, AppError> {
+// MongoDB (Async)
+pub async fn mongo_db(settings: &MongoSettings) -> Result<Database, AppError> {
     let client = Client::with_uri_str(&settings.uri)
+        .await
         .map_err(|e| AppError::Mongo(e.to_string()))?;
     Ok(client.database(&settings.db_name))
 }
