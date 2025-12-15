@@ -1,4 +1,5 @@
-use mongodb::{Database, bson::doc};
+use mongodb::{Database, bson};
+use futures::TryStreamExt;
 use crate::errors::AppError;
 
 pub async fn get_mongo_data(

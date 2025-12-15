@@ -14,10 +14,11 @@ async fn get_users(
     pool: web::Data<Pool<ConnectionManager<MysqlConnection>>>
 ) -> Result<HttpResponse, AppError> {
     let users = web::block(move || {
-        let mut conn = pool.get()?;
+        let mut conn = pool.get().map_err(|e| AppError::Database(e.to_string()))?;
         mysql_service::get_all_users(&mut conn)
     })
-    .await??;
+    .await
+    .map_err(|e| AppError::Database(e.to_string()))??;
 
     Ok(HttpResponse::Ok().json(users))
 }
