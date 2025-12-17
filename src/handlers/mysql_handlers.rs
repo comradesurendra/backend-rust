@@ -1,5 +1,5 @@
 use actix_web::{web, HttpResponse};
-use crate::{models::mysql_models, services::mysql_service, errors::AppError};
+use crate::{services::mysql_service, errors::AppError};
 use diesel::r2d2::{Pool, ConnectionManager};
 use diesel::mysql::MysqlConnection;
 
