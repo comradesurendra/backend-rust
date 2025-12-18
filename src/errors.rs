@@ -1,4 +1,4 @@
-use actix_web::{HttpResponse, ResponseError};
+use actix_web::{HttpResponse, ResponseError, error::BlockingError};
 use thiserror::Error;
 
 #[derive(Error, Debug)]
@@ -14,6 +14,18 @@ pub enum AppError {
 
     #[error("Not Found")]
     NotFound,
+}
+
+impl From<r2d2::Error> for AppError {
+    fn from(err: r2d2::Error) -> Self {
+        AppError::Database(err.to_string())
+    }
+}
+
+impl From<BlockingError> for AppError {
+    fn from(err: BlockingError) -> Self {
+        AppError::Database(err.to_string())
+    }
 }
 
 impl ResponseError for AppError {
