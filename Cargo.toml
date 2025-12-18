@@ -7,7 +7,8 @@ edition = "2021"
 actix-web = "4.0"
 diesel = { version = "2.0", features = ["mysql", "r2d2"] }
 dotenv = "0.15"
-mongodb = { version = "2.4", features = ["sync"] }
+# mongodb = { version = "2.4", features = ["sync"] } # sync feature conflicts with tokio runtime used by actix-web
+mongodb = { version = "2.4" }
 serde = { version = "1.0", features = ["derive"] }
 thiserror = "1.0"
 config = "0.13"
