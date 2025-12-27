@@ -1,0 +1,21 @@
+[package]
+name = "my_backend"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+actix-web = "4.0"
+diesel = { version = "2.0", features = ["mysql", "r2d2"] }
+dotenv = "0.15"
+# Changed features to avoid conflict. actix-web uses tokio, so we should probably use tokio-runtime, or at least not sync if we want async.
+# The errors indicated conflict between tokio and sync.
+# "sync" feature enables synchronous API which we shouldn't use in async handlers anyway.
+# We will use default-features = false and enable only what we need.
+mongodb = { version = "2.4", default-features = false, features = ["tokio-runtime"] }
+serde = { version = "1.0", features = ["derive"] }
+thiserror = "1.0"
+config = "0.13"
+r2d2 = "0.8"
+futures = "0.3"
+env_logger = "0.10"
+log = "0.4"
