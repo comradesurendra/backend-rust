@@ -8,6 +8,7 @@ pub fn get_all_users(
     use crate::schema::users::dsl::*;
 
     users
+        .select(User::as_select())
         .load::<User>(conn)
         .map_err(|e| AppError::Database(e.to_string()))
 }
