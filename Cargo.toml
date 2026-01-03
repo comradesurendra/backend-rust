@@ -5,9 +5,9 @@ edition = "2021"
 
 [dependencies]
 actix-web = "4.0"
-diesel = { version = "2.0", features = ["mysql", "r2d2"] }
+diesel = { version = "2.0", features = ["mysql", "r2d2", "chrono"] }
 dotenv = "0.15"
-mongodb = { version = "2.4", features = ["sync"] }
+mongodb = { version = "2.4", default-features = false, features = ["tokio-runtime"] }
 serde = { version = "1.0", features = ["derive"] }
 thiserror = "1.0"
 config = "0.13"
@@ -15,3 +15,5 @@ r2d2 = "0.8"
 futures = "0.3"
 env_logger = "0.10"
 log = "0.4"
+chrono = { version = "0.4.42", features = ["serde"] }
+bson = "3.1.0"
