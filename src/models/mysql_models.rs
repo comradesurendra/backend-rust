@@ -1,0 +1,1 @@
+use serde::Serialize; use diesel::prelude::*; #[derive(Queryable, Selectable, Serialize)] #[diesel(check_for_backend(diesel::mysql::Mysql))] #[diesel(table_name = crate::schema::users)] pub struct User { pub id: i32, pub name: String, }
