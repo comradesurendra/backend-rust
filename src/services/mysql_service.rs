@@ -1,10 +1,8 @@
-use crate::{models::mysql_models::User, errors::AppError};
-use diesel::prelude::*;
+use crate::{errors::AppError, models::mysql_models::User};
 use diesel::mysql::MysqlConnection;
+use diesel::prelude::*;
 
-pub fn get_all_users(
-    conn: &mut MysqlConnection
-) -> Result<Vec<User>, AppError> {
+pub fn get_all_users(conn: &mut MysqlConnection) -> Result<Vec<User>, AppError> {
     use crate::schema::users::dsl::*;
 
     users
