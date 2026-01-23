@@ -20,6 +20,7 @@ async fn main() -> std::io::Result<()> {
     let mysql_pool = mysql_pool(&settings.database)
         .expect("Failed to create MySQL pool");
     let mongo_db = mongo_db(&settings.mongo)
+        .await
         .expect("Failed to connect to MongoDB");
 
     HttpServer::new(move || {
