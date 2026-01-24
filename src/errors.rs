@@ -26,3 +26,15 @@ impl ResponseError for AppError {
         }
     }
 }
+
+impl From<r2d2::Error> for AppError {
+    fn from(error: r2d2::Error) -> Self {
+        AppError::Database(error.to_string())
+    }
+}
+
+impl From<actix_web::error::BlockingError> for AppError {
+    fn from(error: actix_web::error::BlockingError) -> Self {
+        AppError::Database(error.to_string())
+    }
+}
