@@ -5,7 +5,7 @@ use serde::Deserialize;
 #[derive(Debug, Deserialize)]
 pub struct Settings {
     pub database: DatabaseSettings,
-    pub mongo: MongoSettings,
+    // pub mongo: MongoSettings,
 }
 
 #[derive(Debug, Deserialize)]
@@ -14,11 +14,11 @@ pub struct DatabaseSettings {
     pub pool_size: u32,
 }
 
-#[derive(Debug, Deserialize)]
-pub struct MongoSettings {
-    pub uri: String,
-    pub db_name: String,
-}
+// #[derive(Debug, Deserialize)]
+// pub struct MongoSettings {
+//     pub uri: String,
+//     pub db_name: String,
+// }
 
 impl Settings {
     pub fn new() -> Result<Self, ConfigError> {
