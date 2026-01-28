@@ -1,6 +1,6 @@
-use std::env;
 use config::ConfigError;
 use serde::Deserialize;
+use std::env;
 
 #[derive(Debug, Deserialize)]
 pub struct Settings {
@@ -28,7 +28,7 @@ impl Settings {
             .add_source(
                 config::Environment::with_prefix("APP")
                     .separator("__")
-                    .prefix_separator("_")
+                    .prefix_separator("_"),
             )
             .build()?
             .try_deserialize()
