@@ -11,11 +11,15 @@ pub fn config(cfg: &mut web::ServiceConfig) {
 }
 
 async fn get_users(
-    pool: web::Data<Pool<ConnectionManager<MysqlConnection>>>
+    pool: web::Data<Pool<ConnectionManager<MysqlConnection>>>,
+    params: web::Query<mysql_models::PaginationParams>,
 ) -> Result<HttpResponse, AppError> {
+    let page = params.page.unwrap_or(1).max(1);
+    let limit = params.limit.unwrap_or(10).max(1);
+
     let users = web::block(move || {
         let mut conn = pool.get()?;
-        mysql_service::get_all_users(&mut conn)
+        mysql_service::get_users(&mut conn, page, limit)
     })
     .await??;
 
