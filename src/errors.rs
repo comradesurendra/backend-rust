@@ -16,6 +16,24 @@ pub enum AppError {
     NotFound,
 }
 
+impl From<diesel::r2d2::Error> for AppError {
+    fn from(error: diesel::r2d2::Error) -> Self {
+        AppError::Database(error.to_string())
+    }
+}
+
+impl From<r2d2::Error> for AppError {
+    fn from(error: r2d2::Error) -> Self {
+        AppError::Database(error.to_string())
+    }
+}
+
+impl From<actix_web::error::BlockingError> for AppError {
+    fn from(error: actix_web::error::BlockingError) -> Self {
+        AppError::Database(error.to_string())
+    }
+}
+
 impl ResponseError for AppError {
     fn error_response(&self) -> HttpResponse {
         match self {
